@@ -10,14 +10,14 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#0C1420;overflow:hidden;font-family:Almarai,Tahoma,sans-serif;color:var(--ink)}
 #stage{position:absolute;width:1600px;height:900px;left:50%;top:50%;transform-origin:center center;background:radial-gradient(ellipse at 72% 0%,#2F4A6A 0%,#1A2A3E 48%,#0C1420 100%);overflow:hidden;box-shadow:0 0 80px #000}
-.slide{position:absolute;inset:0;padding:66px 90px 80px;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
-.slide.on{opacity:1;visibility:visible}
+.slide{position:absolute;inset:0;padding:66px 90px 80px;opacity:0;visibility:hidden;transform:scale(1.025);filter:blur(8px);transition:opacity .9s ease,visibility .9s,transform 1s ease,filter .9s ease}
+.slide.on{opacity:1;visibility:visible;transform:none;filter:none}
 .k{font-size:20px;color:var(--mint);letter-spacing:.5px;margin-bottom:10px;font-weight:700}
 h2{font-size:44px;font-weight:800;line-height:1.35;margin-bottom:26px}
 h2 em{font-style:normal;background:linear-gradient(90deg,#C9A23F,#F6DE95 45%,#93A3B6 70%,#E8C46A);-webkit-background-clip:text;background-clip:text;color:transparent}
 .src{position:absolute;bottom:26px;right:90px;left:90px;font-size:14px;color:var(--mute);border-top:1px solid #ffffff22;padding-top:10px}
-.f{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.f.in{opacity:1;transform:none}
+.f{opacity:0;transform:translateY(26px);filter:blur(5px);transition:opacity .8s ease,transform .8s ease,filter .8s ease}
+.f.in{opacity:1;transform:none;filter:none}
 .card{background:linear-gradient(160deg,#ffffff12,#ffffff05);border:1px solid #E8C46A2e;border-radius:18px;padding:22px 26px}
 .big{font-size:58px;font-weight:800;color:#fff;line-height:1.1;direction:ltr;unicode-bidi:plaintext}
 .unit{font-size:18px;color:var(--mute);margin-top:6px}
@@ -49,6 +49,19 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 .tag{display:flex;justify-content:center;align-items:center;gap:18px;font-size:28px;color:#C9D4E1;margin-top:10px;font-family:Georgia,"Times New Roman",serif}.tag i{display:inline-block;width:2px;height:30px;background:#C9D4E1}.tag .ar{font-family:Almarai,Tahoma,sans-serif;font-size:27px}
 #emb.small{width:120px;left:130px;top:120px;transform:translate(-50%,-50%)}
 #mname{position:absolute;left:0;right:0;top:470px;text-align:center;transition:opacity .8s}
+.slide.on #emb:not(.small){animation:drop 1.7s cubic-bezier(.22,.9,.28,1.12) backwards}
+.slide.on #mname,.slide.on .cl{animation:rise 1.2s ease 1.1s backwards}
+.slide.on .drop{animation:drop2 1.7s cubic-bezier(.22,.9,.28,1.12) backwards}
+@keyframes drop{from{top:-240px;opacity:0}60%{opacity:1}to{top:290px}}
+@keyframes drop2{from{transform:translate(-50%,-420px);opacity:0}60%{opacity:1}to{transform:translateX(-50%)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.ic{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ics{display:flex;gap:10px;color:var(--mint);margin:2px 0 10px}
+.spark{display:block;margin-top:10px}
+.mb{height:7px;background:#ffffff14;border-radius:4px;margin-top:6px;width:170px}.mb i{display:block;height:100%;border-radius:4px;background:var(--mint);transform-origin:right;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .2s}.in .mb i{transform:none}.mb i.r{background:#e0605a}
+.fact .ic{width:38px;height:38px;color:var(--mint);float:left;margin:2px 0 0 4px}
+.sw h3{display:flex;align-items:center;gap:10px}.sw h3 .ic{width:30px;height:30px}
+@keyframes pulse{0%,100%{box-shadow:0 0 14px #E8C46A22}50%{box-shadow:0 0 28px #E8C46A55}}
 .mline{height:3px;width:160px;background:var(--mint);margin:22px 0}
 .ch{display:flex;gap:16px;align-items:flex-start}
 .ch .i{flex:none;width:48px;height:48px;border-radius:12px;background:#E8C46A22;color:var(--mint);font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center}
@@ -59,7 +72,7 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 .sw ul{list-style:none}.sw li{font-size:20.5px;line-height:1.55;margin-bottom:6px;padding-right:18px;position:relative}
 .sw li:before{content:"";position:absolute;right:0;top:11px;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.7}
 .rc{border-top:4px solid var(--teal)}.rc b{display:block;font-size:24px;margin-bottom:10px}
-.rc .pr{font-size:20px;font-weight:800;line-height:1.5;margin-bottom:14px;padding:10px 12px;border-radius:10px;background:linear-gradient(135deg,#E8C46A33,#C9A23F22);color:#fff;border:1px solid #E8C46A55}.rc .c{font-size:20px;color:#C9D4E1;line-height:1.65}
+.rc .pr{font-size:20px;font-weight:800;line-height:1.5;margin-bottom:14px;padding:10px 12px;border-radius:10px;background:linear-gradient(135deg,#E8C46A40,#ffffff1c);color:#fff;border:1px solid #E8C46A88;box-shadow:0 0 18px #E8C46A33;animation:pulse 3s ease-in-out infinite}.rc .c{font-size:20px;color:#C9D4E1;line-height:1.65}
 .fact{font-size:20px;line-height:1.6;border-right:4px solid var(--teal);padding:16px 20px}
 .fact .fn{font-size:40px;font-weight:800;color:var(--mint);display:block;margin-bottom:6px;direction:ltr;unicode-bidi:plaintext;text-align:right}
 .rec td{font-size:21px;padding:13px 14px;line-height:1.45}
@@ -73,7 +86,23 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 </head>
 <body>
 <div id="hint">انقر أو استخدم الأسهم ← →</div>
-<div id="stage">
+<div id="stage"><svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-grain" viewBox="0 0 24 24"><path d="M12 22V7"/><path d="M12 8C9 7 8 4.5 8 2.5c3 0 4 2.5 4 5.5z"/><path d="M12 8c3-1 4-3.5 4-5.5-3 0-4 2.5-4 5.5z"/><path d="M12 13c-3-1-4-3.5-4-5.5 3 0 4 2.5 4 5.5z"/><path d="M12 13c3-1 4-3.5 4-5.5-3 0-4 2.5-4 5.5z"/><path d="M12 18c-3-1-4-3.5-4-5.5 3 0 4 2.5 4 5.5z"/><path d="M12 18c3-1 4-3.5 4-5.5-3 0-4 2.5-4 5.5z"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/></symbol>
+<symbol id="i-bird" viewBox="0 0 24 24"><path d="M5 14c0-4 3-7 7-7 2 0 3 1 4 2l3-1-1 3c.7.9 1 2 1 3 0 3.5-3 6-7 6s-7-2.5-7-6z"/><path d="M10 20v2M14 20v2"/><circle cx="15.5" cy="10.5" r=".6"/></symbol>
+<symbol id="i-sheep" viewBox="0 0 24 24"><path d="M8 9a3 3 0 0 1 5-1.5A3 3 0 0 1 18 9a3 3 0 0 1 1 5.5A3 3 0 0 1 15.5 17h-6A3 3 0 0 1 8 11.5"/><circle cx="5.5" cy="11" r="2.5"/><path d="M10 17v4M15 17v4"/></symbol>
+<symbol id="i-milk" viewBox="0 0 24 24"><path d="M9 2h6v3l2 3.5V21H7V8.5L9 5z"/><path d="M7 13h10"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15z"/><path d="M5 19l8-8"/></symbol>
+<symbol id="i-ship" viewBox="0 0 24 24"><path d="M3 15h18l-3 5H6z"/><path d="M12 3v12"/><path d="M12 4l6 8h-6"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12c2-5 4-5 6 0s4 5 6 0 4-5 6 0"/><path d="M2 18h20"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+</defs></svg>
 
 <!-- 0 cover -->
 <section class="slide" data-steps="1">
@@ -93,10 +122,10 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
   <div class="k">01 · الصورة العامة</div>
   <h2>المؤشرات الرئيسية <em>للواردات الغذائية</em></h2>
   <div class="grid g4" style="margin-top:40px">
-    <div class="card f" data-s="1"><div class="lbl">الواردات الغذائية 2025</div><div class="big" data-c="2026.7" data-dec="1">0</div><div class="unit">مليون د.ك · <span class="up num">+2.4%</span> عن 2024</div></div>
-    <div class="card f" data-s="2"><div class="lbl">متوسط النمو السنوي 2015 – 2025</div><div class="big" data-c="3.6" data-dec="1" data-pre="+" data-suf="%">0</div><div class="unit">من <span class="num">1,424.2</span> مليون د.ك عام 2015</div></div>
-    <div class="card f" data-s="3"><div class="lbl">حصة الغذاء من إجمالي الواردات</div><div class="big" data-c="15.5" data-dec="1" data-suf="%">0</div><div class="unit">بلغت ذروتها <span class="num">18.8%</span> عام 2020</div></div>
-    <div class="card f" data-s="4"><div class="lbl">الزيادة التراكمية منذ 2015</div><div class="big" data-c="42.3" data-dec="1" data-pre="+" data-suf="%">0</div><div class="unit">نحو <span class="num">602</span> مليون د.ك إضافية سنوياً</div></div>
+    <div class="card f" data-s="1" data-g="spark"><div class="lbl">الواردات الغذائية 2025</div><div class="big" data-c="2026.7" data-dec="1">0</div><div class="unit">مليون د.ك · <span class="up num">+2.4%</span> عن 2024</div></div>
+    <div class="card f" data-s="2" data-g="yoy"><div class="lbl">متوسط النمو السنوي 2015 – 2025</div><div class="big" data-c="3.6" data-dec="1" data-pre="+" data-suf="%">0</div><div class="unit">من <span class="num">1,424.2</span> مليون د.ك عام 2015</div></div>
+    <div class="card f" data-s="3" data-g="ring"><div class="lbl">حصة الغذاء من إجمالي الواردات</div><div class="big" data-c="15.5" data-dec="1" data-suf="%">0</div><div class="unit">بلغت ذروتها <span class="num">18.8%</span> عام 2020</div></div>
+    <div class="card f" data-s="4" data-g="pair"><div class="lbl">الزيادة التراكمية منذ 2015</div><div class="big" data-c="42.3" data-dec="1" data-pre="+" data-suf="%">0</div><div class="unit">نحو <span class="num">602</span> مليون د.ك إضافية سنوياً</div></div>
   </div>
   <div class="note f" data-s="4" style="margin-top:50px;max-width:1300px">تستورد دولة الكويت معظم احتياجاتها الغذائية، وارتفعت قيمة هذه الواردات بثبات خلال الفترة، وتراجعت في عامين فقط من أصل عشرة.</div>
   <div class="src">المصدر: الإدارة المركزية للإحصاء – إحصاءات التجارة الخارجية · السلع الغذائية: الفصول 01 – 23 من النظام المنسق باستثناء 05 و06 · بيانات 2025 أولية</div>
@@ -149,12 +178,12 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 <!-- 5 behaviour -->
 <section class="slide" data-steps="4">
   <div class="k">05 · تحليل سلوك الواردات</div>
-  <h2>المحددات الأساسية <em>لسلوك الواردات الغذائية</em></h2>
+  <h2>أنماط سلوك <em>الواردات الغذائية</em></h2>
   <div class="grid g2" style="gap:34px 50px;margin-top:20px">
-    <div class="ch f" data-s="1"><div class="i">1</div><div class="tx"><b>طلب ضروري غير مرن</b><span>تتحرك الواردات الغذائية في نطاق ضيق بغض النظر عن تقلبات إجمالي الواردات والدخل.</span></div></div>
-    <div class="ch f" data-s="2"><div class="i">2</div><div class="tx"><b>استمرار أثر الارتفاعات السعرية</b><span>رفعت قفزة 2022 الفاتورة إلى مستوى جديد استمر في 2023 – 2025.</span></div></div>
-    <div class="ch f" data-s="3"><div class="i">3</div><div class="tx"><b>ارتباط السلع الأساسية بالأسعار العالمية</b><span>قيمة واردات الحبوب شبه ثابتة على المدى الطويل لكنها متذبذبة: <span class="num">−10%</span> عام 2020 و<span class="num">+26%</span> عام 2022.</span></div></div>
-    <div class="ch f" data-s="4"><div class="i">4</div><div class="tx"><b>تذبذب أعلى في السلع غير الأساسية</b><span>المشروبات والكاكاو والمحضرات الأعلى تذبذباً، وهي أول ما يتأثر في أي صدمة.</span></div></div>
+    <div class="ch f" data-s="1"><div class="i"><svg class="ic"><use href="#i-shield"/></svg></div><div class="tx"><b>طلب ضروري غير مرن</b><span>تتحرك الواردات الغذائية في نطاق ضيق بغض النظر عن تقلبات إجمالي الواردات والدخل.</span></div></div>
+    <div class="ch f" data-s="2"><div class="i"><svg class="ic"><use href="#i-up"/></svg></div><div class="tx"><b>استمرار أثر الارتفاعات السعرية</b><span>رفعت قفزة 2022 الفاتورة إلى مستوى جديد استمر في 2023 – 2025.</span></div></div>
+    <div class="ch f" data-s="3"><div class="i"><svg class="ic"><use href="#i-grain"/></svg></div><div class="tx"><b>ارتباط السلع الأساسية بالأسعار العالمية</b><span>قيمة واردات الحبوب شبه ثابتة على المدى الطويل لكنها متذبذبة: <span class="num">−10%</span> عام 2020 و<span class="num">+26%</span> عام 2022.</span></div></div>
+    <div class="ch f" data-s="4"><div class="i"><svg class="ic"><use href="#i-wave"/></svg></div><div class="tx"><b>تذبذب أعلى في السلع غير الأساسية</b><span>المشروبات والكاكاو والمحضرات الأعلى تذبذباً، وهي أول ما يتأثر في أي صدمة.</span></div></div>
   </div>
   <div class="card f" data-s="4" style="margin-top:40px;padding:22px 28px"><div class="note" style="font-size:21px">في النصف الأول من 2026 تراجعت الواردات الغذائية <b class="num">14.0%</b> مقابل <b class="num">19.8%</b> لإجمالي الواردات، وهو ما يؤكد السمة الأولى.</div></div>
   <div class="src">المصدر: الإدارة المركزية للإحصاء – إحصاءات التجارة الخارجية · بيانات 2025 و2026 أولية</div>
@@ -197,7 +226,7 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 <section class="slide" data-steps="3">
   <div class="k">08 · فرص التنويع</div>
   <h2>الدول المقترحة <em>لتنويع مصادر توريد السلع الاستراتيجية</em></h2>
-  <table class="rec" style="font-size:20px"><thead><tr><th style="width:200px">السلعة</th><th>الدول المقترحة</th><th style="width:170px">حصتها الحالية</th><th style="width:420px">دول لها اتفاقيات ثنائية مع الكويت</th></tr></thead><tbody>
+  <table class="rec" id="tblA" style="font-size:20px"><thead><tr><th style="width:200px">السلعة</th><th>الدول المقترحة</th><th style="width:170px">حصتها الحالية</th><th style="width:420px">دول لها اتفاقيات ثنائية مع الكويت</th></tr></thead><tbody>
     <tr class="f" data-s="1"><td><b>الأرز</b></td><td>تايلند، فيتنام، باكستان، كمبوديا</td><td class="n">3.5%</td><td style="color:var(--mint)">تايلند، فيتنام، باكستان، كمبوديا</td></tr>
     <tr class="f" data-s="1"><td><b>القمح</b></td><td>روسيا، كندا، الأرجنتين، كازاخستان، رومانيا، بلغاريا</td><td class="n">14.0%</td><td style="color:var(--mint)">روسيا، كندا، الأرجنتين</td></tr>
     <tr class="f" data-s="1"><td><b>الذرة</b></td><td>البرازيل، الولايات المتحدة، أوكرانيا</td><td class="n">1.2%</td><td style="color:var(--mint)">الولايات المتحدة، أوكرانيا</td></tr>
@@ -216,11 +245,11 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
   <div class="k">09 · خريطة الأسواق</div>
   <h2>الأسواق المقترحة لتنويع مصادر الإمداد <em>حسب الأقاليم</em></h2>
   <div class="grid g5" style="margin-top:30px;gap:18px">
-    <div class="card rc f" data-s="1"><b>جنوب وجنوب شرق آسيا</b><div class="pr">الأرز وزيت النخيل والدواجن الحلال</div><div class="c">تايلند<br>فيتنام<br>باكستان<br>كمبوديا<br>إندونيسيا</div></div>
-    <div class="card rc f" data-s="2" style="border-top-color:var(--mint)"><b>البحر الأسود وأوروبا الشرقية</b><div class="pr">القمح والشعير والذرة والأغنام الحية</div><div class="c">روسيا<br>أوكرانيا<br>رومانيا<br>بلغاريا<br>كازاخستان<br>جورجيا</div></div>
-    <div class="card rc f" data-s="3" style="border-top-color:var(--sage)"><b>الأمريكتان</b><div class="pr">القمح والذرة والدواجن والحليب المجفف</div><div class="c">الولايات المتحدة<br>كندا<br>الأرجنتين<br>البرازيل<br>أوروغواي</div></div>
-    <div class="card rc f" data-s="4" style="border-top-color:var(--g2)"><b>أوقيانوسيا</b><div class="pr">الألبان ولحوم الضأن المبردة بديلاً للمواشي الحية</div><div class="c">نيوزيلندا<br>أستراليا</div></div>
-    <div class="card rc f" data-s="5" style="border-top-color:var(--g1)"><b>أفريقيا</b><div class="pr">المواشي الحية ولحوم الضأن والفواكه</div><div class="c">السودان<br>الصومال<br>كينيا<br>إثيوبيا<br>جنوب أفريقيا</div></div>
+    <div class="card rc f" data-s="1"><b>جنوب وجنوب شرق آسيا</b><div class="ics"><svg class="ic"><use href="#i-grain"/></svg><svg class="ic"><use href="#i-drop"/></svg><svg class="ic"><use href="#i-bird"/></svg></div><div class="pr">الأرز وزيت النخيل والدواجن الحلال</div><div class="c">تايلند<br>فيتنام<br>باكستان<br>كمبوديا<br>إندونيسيا</div></div>
+    <div class="card rc f" data-s="2" style="border-top-color:var(--mint)"><b>البحر الأسود وأوروبا الشرقية</b><div class="ics"><svg class="ic"><use href="#i-grain"/></svg><svg class="ic"><use href="#i-sheep"/></svg></div><div class="pr">القمح والشعير والذرة والأغنام الحية</div><div class="c">روسيا<br>أوكرانيا<br>رومانيا<br>بلغاريا<br>كازاخستان<br>جورجيا</div></div>
+    <div class="card rc f" data-s="3" style="border-top-color:var(--sage)"><b>الأمريكتان</b><div class="ics"><svg class="ic"><use href="#i-grain"/></svg><svg class="ic"><use href="#i-bird"/></svg><svg class="ic"><use href="#i-milk"/></svg></div><div class="pr">القمح والذرة والدواجن والحليب المجفف</div><div class="c">الولايات المتحدة<br>كندا<br>الأرجنتين<br>البرازيل<br>أوروغواي</div></div>
+    <div class="card rc f" data-s="4" style="border-top-color:var(--g2)"><b>أوقيانوسيا</b><div class="ics"><svg class="ic"><use href="#i-milk"/></svg><svg class="ic"><use href="#i-sheep"/></svg></div><div class="pr">الألبان ولحوم الضأن المبردة بديلاً للمواشي الحية</div><div class="c">نيوزيلندا<br>أستراليا</div></div>
+    <div class="card rc f" data-s="5" style="border-top-color:var(--g1)"><b>أفريقيا</b><div class="ics"><svg class="ic"><use href="#i-sheep"/></svg><svg class="ic"><use href="#i-leaf"/></svg></div><div class="pr">المواشي الحية ولحوم الضأن والفواكه</div><div class="c">السودان<br>الصومال<br>كينيا<br>إثيوبيا<br>جنوب أفريقيا</div></div>
   </div>
 </section>
 
@@ -229,12 +258,12 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
   <div class="k">10 · مؤشرات من الأسواق العالمية</div>
   <h2>مستجدات الأسواق العالمية <em>ذات الصلة</em></h2>
   <div class="grid g3" style="gap:22px;margin-top:20px">
-    <div class="card fact f" data-s="1"><span class="fn">2022 – 2023</span>فرضت الهند، المورد الأول للأرز، قيوداً على صادراته قبل رفعها لاحقاً.</div>
-    <div class="card fact f" data-s="1"><span class="fn">#2</span>تجاوزت فيتنام تايلند كثاني أكبر مصدّر للأرز في النصف الأول من 2025.</div>
-    <div class="card fact f" data-s="2"><span class="fn">46.5 مليون طن</span>صادرات روسيا من القمح في موسم 2025/26، يليها الاتحاد الأوروبي ثم كندا.</div>
-    <div class="card fact f" data-s="2"><span class="fn">مايو 2025</span>أدى ظهور إنفلونزا الطيور في البرازيل إلى حظر عدد من الأسواق لوارداتها من الدواجن.</div>
-    <div class="card fact f" data-s="3" style="border-right-color:#e0605a"><span class="fn" style="color:#ffb0ab">1 مايو 2028</span>ينتهي تصدير الأغنام الحية بحراً من أستراليا بموجب قانون أقرّه البرلمان الأسترالي.</div>
-    <div class="card fact f" data-s="3"><span class="fn">22%</span>حصة نيوزيلندا من الصادرات العالمية للألبان، والاتحاد الأوروبي 27% ككتلة.</div>
+    <div class="card fact f" data-s="1"><svg class="ic"><use href="#i-grain"/></svg><span class="fn">2022 – 2023</span>فرضت الهند، المورد الأول للأرز، قيوداً على صادراته قبل رفعها لاحقاً.</div>
+    <div class="card fact f" data-s="1"><svg class="ic"><use href="#i-globe"/></svg><span class="fn">#2</span>تجاوزت فيتنام تايلند كثاني أكبر مصدّر للأرز في النصف الأول من 2025.</div>
+    <div class="card fact f" data-s="2"><svg class="ic"><use href="#i-ship"/></svg><span class="fn">46.5 مليون طن</span>صادرات روسيا من القمح في موسم 2025/26، يليها الاتحاد الأوروبي ثم كندا.</div>
+    <div class="card fact f" data-s="2"><svg class="ic"><use href="#i-bird"/></svg><span class="fn">مايو 2025</span>أدى ظهور إنفلونزا الطيور في البرازيل إلى حظر عدد من الأسواق لوارداتها من الدواجن.</div>
+    <div class="card fact f" data-s="3" style="border-right-color:#e0605a"><svg class="ic"><use href="#i-sheep"/></svg><span class="fn" style="color:#ffb0ab">1 مايو 2028</span>ينتهي تصدير الأغنام الحية بحراً من أستراليا بموجب قانون أقرّه البرلمان الأسترالي.</div>
+    <div class="card fact f" data-s="3"><svg class="ic"><use href="#i-milk"/></svg><span class="fn">22%</span>حصة نيوزيلندا من الصادرات العالمية للألبان، والاتحاد الأوروبي 27% ككتلة.</div>
   </div>
   <div class="src">المصدر: منظمة الأغذية والزراعة (FAO)؛ وزارة الزراعة الأمريكية (USDA)؛ وزارة الزراعة الأسترالية؛ Rabobank؛ تقارير متخصصة (2025 – 2026)</div>
 </section>
@@ -244,22 +273,22 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
   <div class="k">11 · التقييم الاستراتيجي</div>
   <h2>التقييم الاستراتيجي <em>لمنظومة الإمداد الغذائي</em></h2>
   <div class="grid g2" style="gap:20px">
-    <div class="sw f" data-s="1" style="background:#E8C46A14;border-color:#E8C46A66;color:#FFF1C9"><h3>نقاط القوة</h3><ul>
+    <div class="sw f" data-s="1" style="background:#E8C46A14;border-color:#E8C46A66;color:#FFF1C9"><h3><svg class="ic"><use href="#i-shield"/></svg>نقاط القوة</h3><ul>
       <li>ملاءة مالية تتيح استيعاب ارتفاع الأسعار</li>
       <li>تنوّع إجمالي في الموردين (HHI = 515)</li>
       <li>اتفاقيات ثنائية قائمة مع معظم الدول المقترحة</li>
       <li>جهات شراء حكومية (المطاحن، نقل وتجارة المواشي)</li></ul></div>
-    <div class="sw f" data-s="2" style="background:#e0605a14;border-color:#e0605a55;color:#ffd0cc"><h3>نقاط الضعف</h3><ul>
+    <div class="sw f" data-s="2" style="background:#e0605a14;border-color:#e0605a55;color:#ffd0cc"><h3><svg class="ic"><use href="#i-minus"/></svg>نقاط الضعف</h3><ul>
       <li>تركّز حاد في الأرز والقمح والذرة والألبان الطازجة</li>
       <li>فاتورة مرتفعة الحساسية للأسعار العالمية</li>
       <li>إنتاج محلي محدود من الحبوب والأعلاف</li>
       <li>اعتماد على مورد إقليمي واحد للسلع الطازجة</li></ul></div>
-    <div class="sw f" data-s="3" style="background:#C9A23F22;border-color:#C9A23F88;color:#FFF1C9"><h3>الفرص</h3><ul>
+    <div class="sw f" data-s="3" style="background:#C9A23F22;border-color:#C9A23F88;color:#FFF1C9"><h3><svg class="ic"><use href="#i-compass"/></svg>الفرص</h3><ul>
       <li>فائض تصديري كبير لدى موردين بديلين للأرز والقمح</li>
       <li>عقود حكومية طويلة الأجل مع تايلند وفيتنام وباكستان</li>
       <li>أسواق البحر الأسود والأمريكتين للحبوب والدواجن</li>
       <li>تحوّل نحو اللحوم المبردة من أوقيانوسيا وأفريقيا</li></ul></div>
-    <div class="sw f" data-s="4" style="background:#8A929B22;border-color:#8A929B66;color:#e3e7ea"><h3>المخاطر</h3><ul>
+    <div class="sw f" data-s="4" style="background:#8A929B22;border-color:#8A929B66;color:#e3e7ea"><h3><svg class="ic"><use href="#i-alert"/></svg>المخاطر</h3><ul>
       <li>قيود التصدير لدى كبار المنتجين</li>
       <li>الأوبئة الحيوانية وحظر الاستيراد المرتبط بها</li>
       <li>انتهاء تصدير الأغنام الحية بحراً من أستراليا 2028</li>
@@ -286,8 +315,8 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 
 <!-- 13 closing -->
 <section class="slide" data-steps="0">
-  <img src="moci_emblem.png" alt="" style="position:absolute;left:50%;top:160px;width:250px;transform:translateX(-50%);filter:drop-shadow(0 0 30px #E8C46A55)">
-  <div style="position:absolute;left:0;right:0;top:470px;text-align:center"><div class="wm">وزارة التجارة والصناعة</div><div class="wme">Ministry of Commerce and Industry</div><div class="tag" dir="ltr"><span>State of Kuwait</span><i></i><span class="ar">دولة الكويت</span></div></div>
+  <img class="drop" src="moci_emblem.png" alt="" style="position:absolute;left:50%;top:160px;width:250px;transform:translateX(-50%);filter:drop-shadow(0 0 30px #E8C46A55)">
+  <div class="cl" style="position:absolute;left:0;right:0;top:470px;text-align:center"><div class="wm">وزارة التجارة والصناعة</div><div class="wme">Ministry of Commerce and Industry</div><div class="tag" dir="ltr"><span>State of Kuwait</span><i></i><span class="ar">دولة الكويت</span></div></div>
 </section>
 
 </div>
@@ -352,6 +381,23 @@ function txt(p,x,y,s,a){const e=el('text',Object.assign({x,y,fill:'#E2E8F0','fon
  D.top.forEach((r,i)=>{const y=10+i*49,w=r.v*sc;el('rect',{x:x0-w,y,width:w,height:32,rx:5,fill:i<2?'#C9A23F':(i===2?'#E8C46A':'#F0D58A'),class:'hbar r',style:`transition-delay:${i*.06}s`},g);
   txt(g,x0+14,y+23,r.n,{'text-anchor':'start','font-size':20,fill:'#fff'});txt(g,x0-w-10,y+23,fmt(r.v,1)+'  ('+r.s+'%)',{'text-anchor':'end','font-size':15,'font-weight':700,fill:'#E2E8F0'})});
  txt(g,420,512,'أكبر 10 موردين للغذاء 2025 (مليون د.ك) وحصة كل منهم',{'font-size':14,fill:'#93A3B6'})})();
+/* card graphics */
+(function(){const A='var(--mint)';
+ document.querySelectorAll('[data-g]').forEach(c=>{const g=c.dataset.g;const sv=el('svg',{width:'100%',height:70,viewBox:'0 0 260 70',class:'spark'});c.appendChild(sv);
+  if(g==='spark'){const mn=1300,mx=2100,pts=D.food.map((v,i)=>[10+i*24,62-(v-mn)/(mx-mn)*55]);
+   el('polygon',{points:'10,66 '+pts.map(p=>p.join(',')).join(' ')+' 250,66',fill:'#E8C46A22'},sv);el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#E8C46A','stroke-width':2.5,class:'ln'},sv);
+   const L=pts[10];el('circle',{cx:L[0],cy:L[1],r:4,fill:'#E8C46A'},sv)}
+  if(g==='yoy'){D.yf.forEach((v,i)=>{const h=Math.abs(v)*2.6,x=14+i*24;el('rect',{x,y:v>=0?40-h:40,width:14,height:h,rx:2,fill:v>=0?'#E8C46A':'#e0605a',class:'bar',style:`transform-origin:${v>=0?'bottom':'top'};transition-delay:${i*.05}s`},sv)});el('line',{x1:6,x2:254,y1:40,y2:40,stroke:'#ffffff33'},sv)}
+  if(g==='ring'){sv.setAttribute('viewBox','0 0 260 70');const r=28,C=2*Math.PI*r;el('circle',{cx:220,cy:35,r,fill:'none',stroke:'#ffffff1a','stroke-width':8},sv);
+   el('circle',{cx:220,cy:35,r,fill:'none',stroke:'#E8C46A','stroke-width':8,'stroke-linecap':'round','stroke-dasharray':C,'stroke-dashoffset':C,transform:'rotate(-90 220 35)',class:'ring',style:`--o:${C*(1-.155)}`},sv);
+   D.share.forEach((v,i)=>{const h=(v-12)*6;el('rect',{x:10+i*15,y:62-h,width:9,height:h,rx:2,fill:i===5?'#E8C46A':'#93A3B6',class:'bar',style:`transition-delay:${i*.05}s`},sv)})}
+  if(g==='pair'){const a=D.food[0],b=D.food[10],m=2100;[[a,'2015','#93A3B6'],[b,'2025','#E8C46A']].forEach(([v,y,col],j)=>{const w=v/m*190;el('rect',{x:10,y:8+j*30,width:w,height:20,rx:4,fill:col,class:'hbar l',style:`transition-delay:${j*.25}s`},sv);txt(sv,w+18,23+j*30,y+'  '+fmt(v,0,1),{'text-anchor':'start','font-size':13,fill:'#C9D4E1'})})}
+ });
+ const ra=document.createElement('style');ra.textContent='.ring{transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1) .2s}.in .ring{stroke-dashoffset:var(--o)}';document.head.appendChild(ra);
+ /* table bars */
+ document.querySelectorAll('#tblC tbody tr').forEach(tr=>{const td=tr.children[2],p=parseFloat(td.textContent.replace(/[^0-9.]/g,''));const d=document.createElement('div');d.className='mb';d.innerHTML=`<i class="${p>=80?'r':''}" style="width:${p}%"></i>`;td.appendChild(d)});
+ document.querySelectorAll('#tblA tbody tr').forEach(tr=>{const td=tr.children[2],p=parseFloat(td.textContent);const d=document.createElement('div');d.className='mb';d.style.width='120px';d.innerHTML=`<i style="width:${Math.min(100,p/15*100)}%"></i>`;td.appendChild(d)});
+})();
 render();
 </script>
 </body>
