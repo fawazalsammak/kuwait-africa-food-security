@@ -47,7 +47,11 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 @keyframes rl{from{background-position:0% 0}to{background-position:100% 0}}
 @keyframes lr{from{background-position:100% 0}to{background-position:0% 0}}
 .tag{display:flex;justify-content:center;align-items:center;gap:18px;font-size:28px;color:#C9D4E1;margin-top:10px;font-family:Georgia,"Times New Roman",serif}.tag i{display:inline-block;width:2px;height:30px;background:#C9D4E1}.tag .ar{font-family:Almarai,Tahoma,sans-serif;font-size:27px}
-#emb.small{width:120px;left:130px;top:120px;transform:translate(-50%,-50%)}
+#emb.small{width:250px;left:290px;top:450px;transform:translate(-50%,-50%);transition:none;animation:up 2.4s cubic-bezier(.25,.1,.25,1) both}
+@keyframes up{from{transform:translate(-50%,calc(-50% + 560px));opacity:0}40%{opacity:1}to{transform:translate(-50%,-50%);opacity:1}}
+#wmk{position:absolute;left:50%;top:50%;width:560px;transform:translate(-50%,-50%);opacity:.045;filter:grayscale(.3);pointer-events:none;z-index:0;transition:opacity .9s}
+#wmk.off{opacity:0}
+.slide{z-index:1}
 #mname{position:absolute;left:0;right:0;top:470px;text-align:center;transition:opacity .8s}
 #emb.intro{animation:drop 4s cubic-bezier(.25,.1,.25,1) both;transition:none}
 .slide.on #mname{animation:rise 1.2s ease 3.6s backwards}.slide.on .cl{animation:rise 1.2s ease 1.1s backwards}
@@ -86,7 +90,7 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 </head>
 <body>
 <div id="hint">انقر أو استخدم الأسهم ← →</div>
-<div id="stage"><svg width="0" height="0" style="position:absolute"><defs>
+<div id="stage"><img id="wmk" class="off" src="moci_emblem.png" alt=""><svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-grain" viewBox="0 0 24 24"><path d="M12 22V7"/><path d="M12 8C9 7 8 4.5 8 2.5c3 0 4 2.5 4 5.5z"/><path d="M12 8c3-1 4-3.5 4-5.5-3 0-4 2.5-4 5.5z"/><path d="M12 13c-3-1-4-3.5-4-5.5 3 0 4 2.5 4 5.5z"/><path d="M12 13c3-1 4-3.5 4-5.5-3 0-4 2.5-4 5.5z"/><path d="M12 18c-3-1-4-3.5-4-5.5 3 0 4 2.5 4 5.5z"/><path d="M12 18c3-1 4-3.5 4-5.5-3 0-4 2.5-4 5.5z"/></symbol>
 <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/></symbol>
 <symbol id="i-bird" viewBox="0 0 24 24"><path d="M5 14c0-4 3-7 7-7 2 0 3 1 4 2l3-1-1 3c.7.9 1 2 1 3 0 3.5-3 6-7 6s-7-2.5-7-6z"/><path d="M10 20v2M14 20v2"/><circle cx="15.5" cy="10.5" r=".6"/></symbol>
@@ -114,7 +118,6 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
     <div class="mline"></div>
     <div style="font-size:32px;line-height:1.6;color:#E2E8F0">سلوك الواردات الغذائية 2015 – 2025<br><span style="color:var(--mint)">وفرص تنويع مصادر الإمداد</span></div>
   </div>
-  <img class="f" data-s="1" src="kuwait_flag.png" alt="" style="position:absolute;left:110px;top:330px;width:330px;border-radius:6px;box-shadow:0 20px 50px #0008">
 </section>
 
 <!-- 1 overview -->
@@ -332,6 +335,7 @@ function count(el){if(el._done)return;el._done=1;const t=+el.dataset.c,d=+(el.da
  (function tick(n){const p=Math.min(1,(n-t0)/1300),e=1-Math.pow(1-p,3);el.textContent=pre+fmt(t*e,d,el.dataset.sep)+suf;if(p<1)requestAnimationFrame(tick)})(t0)}
 function render(){S.forEach((s,i)=>s.classList.toggle('on',i===cur));[...nav.children].forEach((n,i)=>n.classList.toggle('on',i===cur));
  const s=S[cur];s.querySelectorAll('[data-s]').forEach(e=>{const on=+e.dataset.s<=step;e.classList.toggle('in',on);if(on)e.querySelectorAll('[data-c]').forEach(count);if(on&&e.dataset.c)count(e);if(!on){e.querySelectorAll('[data-c]').forEach(c=>{c._done=0;c.textContent='0'})}});
+ document.getElementById('wmk').classList.toggle('off',cur===0||cur===S.length-1);
  if(cur===0){document.getElementById('emb').classList.toggle('small',step>=1);document.getElementById('mname').style.opacity=step>=1?0:1}
  s.querySelectorAll('.in .p4,.in .hzn').forEach(h=>{if(!h._f){h._f=1;h.classList.add('flash')}});
  if(step===0)s.querySelectorAll('.p4,.hzn').forEach(h=>{h._f=0;h.classList.remove('flash')})}
