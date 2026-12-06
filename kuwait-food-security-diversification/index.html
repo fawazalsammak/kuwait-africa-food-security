@@ -49,10 +49,10 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 .tag{display:flex;justify-content:center;align-items:center;gap:18px;font-size:28px;color:#C9D4E1;margin-top:10px;font-family:Georgia,"Times New Roman",serif}.tag i{display:inline-block;width:2px;height:30px;background:#C9D4E1}.tag .ar{font-family:Almarai,Tahoma,sans-serif;font-size:27px}
 #emb.small{width:120px;left:130px;top:120px;transform:translate(-50%,-50%)}
 #mname{position:absolute;left:0;right:0;top:470px;text-align:center;transition:opacity .8s}
-.slide.on #emb:not(.small){animation:drop 1.7s cubic-bezier(.22,.9,.28,1.12) backwards}
-.slide.on #mname,.slide.on .cl{animation:rise 1.2s ease 1.1s backwards}
+#emb.intro{animation:drop 4s cubic-bezier(.25,.1,.25,1) both;transition:none}
+.slide.on #mname{animation:rise 1.2s ease 3.6s backwards}.slide.on .cl{animation:rise 1.2s ease 1.1s backwards}
 .slide.on .drop{animation:drop2 1.7s cubic-bezier(.22,.9,.28,1.12) backwards}
-@keyframes drop{from{top:-240px;opacity:0}60%{opacity:1}to{top:290px}}
+@keyframes drop{from{transform:translate(-50%,calc(-50% + 700px));opacity:0}35%{opacity:1}to{transform:translate(-50%,-50%);opacity:1}}
 @keyframes drop2{from{transform:translate(-50%,-420px);opacity:0}60%{opacity:1}to{transform:translateX(-50%)}}
 @keyframes rise{from{opacity:0;transform:translateY(30px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 .ic{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -399,5 +399,6 @@ function txt(p,x,y,s,a){const e=el('text',Object.assign({x,y,fill:'#E2E8F0','fon
 })();
 render();
 </script>
+<script>(function(){var e=document.getElementById('emb');e.classList.add('intro');e.addEventListener('animationend',function(){e.classList.remove('intro')},{once:true})})()</script>
 </body>
 </html>
