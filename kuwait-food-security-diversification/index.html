@@ -40,12 +40,15 @@ td{padding:9px 12px;border-bottom:1px solid #ffffff14}
 td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 .pill{display:inline-block;padding:5px 16px;border-radius:30px;font-size:18px;font-weight:700;white-space:nowrap}
 .p4{background:#e0605a;color:#fff}.p3{background:var(--teal);color:#fff}.p2{background:#E3CBC344;color:var(--mint)}
-#emb{position:absolute;left:50%;top:330px;width:190px;transform:translate(-50%,-50%);transition:all 1.2s cubic-bezier(.6,0,.2,1);filter:drop-shadow(0 0 30px #E3CBC355);z-index:2}
-#globe{position:absolute;left:50%;top:330px;width:560px;height:560px;transform:translate(-50%,-50%);transition:opacity 1s}
-.wm{font-size:64px;font-weight:800;color:#fff;letter-spacing:.5px;text-shadow:0 0 30px #E3CBC333}.wm .mt{background:linear-gradient(90deg,#b9aaa6,#f0dcd5,#a59c9a,#e3cbc3);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tag{font-size:22px;letter-spacing:9px;color:#b8aeab;margin-top:16px;font-weight:700}
+#emb{position:absolute;left:50%;top:290px;width:250px;transform:translate(-50%,-50%);transition:all 1.2s cubic-bezier(.6,0,.2,1);filter:drop-shadow(0 0 30px #E3CBC355);z-index:2}
+.wm,.wme{background:linear-gradient(90deg,#a89d9a 0%,#a89d9a 42%,#ffffff 50%,#a89d9a 58%,#a89d9a 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #E3CBC340)}
+.wm{font-size:60px;font-weight:800;animation:rl 3.6s linear infinite}
+.wme{font-size:44px;font-weight:700;margin-top:6px;font-family:Georgia,"Times New Roman",serif;direction:ltr;animation:lr 3.6s linear infinite}
+@keyframes rl{from{background-position:0% 0}to{background-position:100% 0}}
+@keyframes lr{from{background-position:100% 0}to{background-position:0% 0}}
+.tag{display:flex;justify-content:center;align-items:center;gap:18px;font-size:28px;color:#cfc6c3;margin-top:10px;font-family:Georgia,"Times New Roman",serif}.tag i{display:inline-block;width:2px;height:30px;background:#cfc6c3}.tag .ar{font-family:Almarai,Tahoma,sans-serif;font-size:27px}
 #emb.small{width:120px;left:130px;top:120px;transform:translate(-50%,-50%)}
-#mname{position:absolute;left:0;right:0;top:640px;text-align:center;transition:opacity .8s}
+#mname{position:absolute;left:0;right:0;top:470px;text-align:center;transition:opacity .8s}
 .mline{height:3px;width:160px;background:var(--mint);margin:22px 0}
 .ch{display:flex;gap:16px;align-items:flex-start}
 .ch .i{flex:none;width:48px;height:48px;border-radius:12px;background:#E3CBC322;color:var(--mint);font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center}
@@ -74,9 +77,8 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 
 <!-- 0 cover -->
 <section class="slide" data-steps="1">
-  <canvas id="globe" width="900" height="900"></canvas>
   <img id="emb" src="moci_emblem.png" alt="">
-  <div id="mname"><div class="wm">وزارة <span class="mt">التجارة</span> والصناعة</div><div class="tag">دولة الكويت · STATE OF KUWAIT</div></div>
+  <div id="mname"><div class="wm">وزارة التجارة والصناعة</div><div class="wme">Ministry of Commerce and Industry</div><div class="tag" dir="ltr"><span>State of Kuwait</span><i></i><span class="ar">دولة الكويت</span></div></div>
   <div class="f" data-s="1" style="position:absolute;right:90px;top:240px;width:1000px">
     <div class="k">وزارة التجارة والصناعة · إدارة العلاقات الدولية</div>
     <div style="font-size:72px;font-weight:800;line-height:1.25">الأمن الغذائي لدولة الكويت</div>
@@ -146,8 +148,8 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 
 <!-- 5 behaviour -->
 <section class="slide" data-steps="4">
-  <div class="k">05 · قراءة سلوكية</div>
-  <h2>الخصائص الرئيسية <em>لسلوك الواردات الغذائية</em></h2>
+  <div class="k">05 · تحليل سلوك الواردات</div>
+  <h2>المحددات الأساسية <em>لسلوك الواردات الغذائية</em></h2>
   <div class="grid g2" style="gap:34px 50px;margin-top:20px">
     <div class="ch f" data-s="1"><div class="i">1</div><div class="tx"><b>طلب ضروري غير مرن</b><span>تتحرك الواردات الغذائية في نطاق ضيق بغض النظر عن تقلبات إجمالي الواردات والدخل.</span></div></div>
     <div class="ch f" data-s="2"><div class="i">2</div><div class="tx"><b>استمرار أثر الارتفاعات السعرية</b><span>رفعت قفزة 2022 الفاتورة إلى مستوى جديد استمر في 2023 – 2025.</span></div></div>
@@ -284,9 +286,8 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 
 <!-- 13 closing -->
 <section class="slide" data-steps="0">
-  <img src="moci_emblem.png" alt="" style="position:absolute;left:50%;top:250px;width:240px;transform:translateX(-50%);filter:drop-shadow(0 0 40px #E3CBC344)">
-  <div class="wm" style="position:absolute;left:0;right:0;top:540px;text-align:center">وزارة <span class="mt">التجارة</span> والصناعة</div>
-  <div class="tag" style="position:absolute;left:0;right:0;top:640px;text-align:center">دولة الكويت · STATE OF KUWAIT</div>
+  <img src="moci_emblem.png" alt="" style="position:absolute;left:50%;top:160px;width:250px;transform:translateX(-50%);filter:drop-shadow(0 0 30px #E3CBC355)">
+  <div style="position:absolute;left:0;right:0;top:470px;text-align:center"><div class="wm">وزارة التجارة والصناعة</div><div class="wme">Ministry of Commerce and Industry</div><div class="tag" dir="ltr"><span>State of Kuwait</span><i></i><span class="ar">دولة الكويت</span></div></div>
 </section>
 
 </div>
@@ -303,7 +304,7 @@ function count(el){if(el._done)return;el._done=1;const t=+el.dataset.c,d=+(el.da
  (function tick(n){const p=Math.min(1,(n-t0)/1300),e=1-Math.pow(1-p,3);el.textContent=pre+fmt(t*e,d,el.dataset.sep)+suf;if(p<1)requestAnimationFrame(tick)})(t0)}
 function render(){S.forEach((s,i)=>s.classList.toggle('on',i===cur));[...nav.children].forEach((n,i)=>n.classList.toggle('on',i===cur));
  const s=S[cur];s.querySelectorAll('[data-s]').forEach(e=>{const on=+e.dataset.s<=step;e.classList.toggle('in',on);if(on)e.querySelectorAll('[data-c]').forEach(count);if(on&&e.dataset.c)count(e);if(!on){e.querySelectorAll('[data-c]').forEach(c=>{c._done=0;c.textContent='0'})}});
- if(cur===0){document.getElementById('emb').classList.toggle('small',step>=1);document.getElementById('mname').style.opacity=step>=1?0:1;document.getElementById('globe').style.opacity=step>=1?0:1}
+ if(cur===0){document.getElementById('emb').classList.toggle('small',step>=1);document.getElementById('mname').style.opacity=step>=1?0:1}
  s.querySelectorAll('.in .p4,.in .hzn').forEach(h=>{if(!h._f){h._f=1;h.classList.add('flash')}});
  if(step===0)s.querySelectorAll('.p4,.hzn').forEach(h=>{h._f=0;h.classList.remove('flash')})}
 function next(){if(step<+S[cur].dataset.steps)step++;else if(cur<S.length-1){cur++;step=0}render()}
@@ -351,12 +352,6 @@ function txt(p,x,y,s,a){const e=el('text',Object.assign({x,y,fill:'#e6dedb','fon
  D.top.forEach((r,i)=>{const y=10+i*49,w=r.v*sc;el('rect',{x:x0-w,y,width:w,height:32,rx:5,fill:i<2?'#9C8A85':(i===2?'#E3CBC3':'#C2B4AF'),class:'hbar r',style:`transition-delay:${i*.06}s`},g);
   txt(g,x0+14,y+23,r.n,{'text-anchor':'start','font-size':20,fill:'#fff'});txt(g,x0-w-10,y+23,fmt(r.v,1)+'  ('+r.s+'%)',{'text-anchor':'end','font-size':15,'font-weight':700,fill:'#ece5e2'})});
  txt(g,420,512,'أكبر 10 موردين للغذاء 2025 (مليون د.ك) وحصة كل منهم',{'font-size':14,fill:'#a59c9a'})})();
-(function(){const c=document.getElementById('globe'),x=c.getContext('2d'),R=380,P=[];
- for(let i=1;i<24;i++){const la=Math.PI*i/24,n=Math.round(46*Math.sin(la));for(let j=0;j<n;j++)P.push([la,2*Math.PI*j/n])}
- let a=0;(function f(){x.clearRect(0,0,900,900);const g=x.createRadialGradient(400,400,10,450,450,430);g.addColorStop(0,'#5a5250aa');g.addColorStop(1,'#1a181700');x.fillStyle=g;x.beginPath();x.arc(450,450,430,0,7);x.fill();
-  for(const[la,lo]of P){const X=Math.sin(la)*Math.cos(lo+a),Z=Math.sin(la)*Math.sin(lo+a),Y=Math.cos(la);const y2=Y*Math.cos(.35)-Z*Math.sin(.35),z2=Y*Math.sin(.35)+Z*Math.cos(.35);if(z2<-.05)continue;
-   x.fillStyle=`rgba(${227},${203-20*(1-z2)|0},${195-30*(1-z2)|0},${.25+.75*z2})`;x.beginPath();x.arc(450+X*R,450-y2*R,1.5+3.2*z2,0,7);x.fill()}
-  a+=.0025;requestAnimationFrame(f)})()})();
 render();
 </script>
 </body>
