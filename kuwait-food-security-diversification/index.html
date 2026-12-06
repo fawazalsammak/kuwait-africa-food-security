@@ -96,7 +96,8 @@ section.slide:not(:first-of-type):not(:last-of-type){padding-top:112px}
 .sw ul{list-style:none}.sw li{font-size:20.5px;line-height:1.55;margin-bottom:6px;padding-right:18px;position:relative}
 .sw li:before{content:"";position:absolute;right:0;top:11px;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.7}
 .rc{border-top:4px solid var(--teal)}.rc b{display:block;font-size:24px;margin-bottom:10px}
-.rc .pr{font-size:20px;font-weight:800;line-height:1.5;margin-bottom:14px;padding:10px 12px;border-radius:10px;background:linear-gradient(135deg,#E8C46A40,#ffffff1c);color:#fff;border:1px solid #E8C46A88;box-shadow:0 0 18px #E8C46A33;animation:pulse 3s ease-in-out infinite}.rc .c{font-size:20px;color:#C9D4E1;line-height:1.65}
+.rc .pg i{display:block;font-style:normal;font-size:15px;font-weight:700;color:var(--mint);margin-bottom:4px}.rc .pg{margin-bottom:10px}.rc .pr2{background:linear-gradient(135deg,#ffffff26,#ffffff0d)!important;border-color:#C9CED388!important;box-shadow:0 0 14px #ffffff1a!important}.rc .pr3{background:linear-gradient(135deg,#C9A23F33,#ffffff0d)!important;border-color:#C9A23F99!important}
+.rc .pr{font-size:17px;font-weight:800;line-height:1.45;padding:8px 11px;border-radius:10px;background:linear-gradient(135deg,#E8C46A40,#ffffff1c);color:#fff;border:1px solid #E8C46A88;box-shadow:0 0 18px #E8C46A33;animation:pulse 3s ease-in-out infinite}.rc .c{font-size:18px;color:#C9D4E1;line-height:1.55;margin-top:12px;padding-top:10px;border-top:1px solid #ffffff1a}
 .fact{font-size:20px;line-height:1.6;border-right:4px solid var(--teal);padding:16px 20px}
 .fact .fn{font-size:40px;font-weight:800;color:var(--mint);display:block;margin-bottom:6px;direction:ltr;unicode-bidi:plaintext;text-align:right}
 .rec td{font-size:21px;padding:13px 14px;line-height:1.45}
@@ -106,7 +107,7 @@ section.slide:not(:first-of-type):not(:last-of-type){padding-top:112px}
 #nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:9;opacity:.55}
 #nav i{width:8px;height:8px;border-radius:50%;background:#ffffff55;display:block}
 #nav i.on{background:var(--mint)}
-#hint{position:fixed;bottom:12px;left:14px;font-size:12px;color:#ffffff66;z-index:9}
+#hint{position:fixed;top:12px;left:14px;font-size:12px;color:#ffffff66;z-index:9}
 </style>
 </head>
 <body>
@@ -304,11 +305,11 @@ section.slide:not(:first-of-type):not(:last-of-type){padding-top:112px}
   <div class="k">11 · خريطة الأسواق</div>
   <h2>الأسواق المقترحة لتنويع مصادر الإمداد <em>حسب الأقاليم</em></h2>
   <div class="grid g5" style="margin-top:30px;gap:18px">
-    <div class="card rc f" data-s="1"><b>جنوب وجنوب شرق آسيا</b><div class="pr">الأرز وزيت النخيل والدواجن الحلال</div><div class="c">تايلند<br>فيتنام<br>باكستان<br>كمبوديا<br>إندونيسيا</div></div>
-    <div class="card rc f" data-s="2" style="border-top-color:var(--mint)"><b>البحر الأسود وأوروبا الشرقية</b><div class="pr">القمح والشعير والذرة والأغنام الحية</div><div class="c">روسيا<br>أوكرانيا<br>رومانيا<br>بلغاريا<br>كازاخستان<br>جورجيا</div></div>
-    <div class="card rc f" data-s="3" style="border-top-color:var(--sage)"><b>الأمريكتان</b><div class="pr">القمح والذرة وكسب الصويا والدواجن والحليب المجفف</div><div class="c">الولايات المتحدة<br>كندا<br>الأرجنتين<br>البرازيل<br>أوروغواي</div></div>
-    <div class="card rc f" data-s="4" style="border-top-color:var(--g2)"><b>أوقيانوسيا</b><div class="pr">الألبان ولحوم الضأن المبردة بديلاً للمواشي الحية</div><div class="c">نيوزيلندا<br>أستراليا</div></div>
-    <div class="card rc f" data-s="5" style="border-top-color:var(--g1)"><b>أفريقيا</b><div class="pr">المواشي الحية ولحوم الضأن والفواكه</div><div class="c">السودان<br>الصومال<br>كينيا<br>إثيوبيا<br>جنوب أفريقيا</div></div>
+    <div class="card rc f" data-s="1"><b>جنوب وجنوب شرق آسيا</b><div class="pg"><i>سلع جاهزة</i><div class="pr">الدواجن الحلال وزيت النخيل</div></div><div class="pg"><i>مواد أولية</i><div class="pr pr2">الأرز</div></div><div class="pg"><i>أعلاف</i><div class="pr pr3">محضرات الأعلاف وكسب الصويا والقش</div></div><div class="c">تايلند<br>فيتنام<br>باكستان<br>كمبوديا<br>إندونيسيا</div></div>
+    <div class="card rc f" data-s="2" style="border-top-color:var(--mint)"><b>البحر الأسود وأوروبا الشرقية</b><div class="pg"><i>سلع جاهزة</i><div class="pr">زيت دوار الشمس</div></div><div class="pg"><i>مواد أولية</i><div class="pr pr2">القمح والذرة والأغنام الحية</div></div><div class="pg"><i>أعلاف</i><div class="pr pr3">الشعير والقش والتبن</div></div><div class="c">روسيا<br>أوكرانيا<br>رومانيا<br>بلغاريا<br>كازاخستان<br>جورجيا</div></div>
+    <div class="card rc f" data-s="3" style="border-top-color:var(--sage)"><b>الأمريكتان</b><div class="pg"><i>سلع جاهزة</i><div class="pr">الدواجن والحليب المجفف</div></div><div class="pg"><i>مواد أولية</i><div class="pr pr2">القمح والذرة</div></div><div class="pg"><i>أعلاف</i><div class="pr pr3">كسب الصويا والبرسيم</div></div><div class="c">الولايات المتحدة<br>كندا<br>الأرجنتين<br>البرازيل<br>أوروغواي</div></div>
+    <div class="card rc f" data-s="4" style="border-top-color:var(--g2)"><b>أوقيانوسيا</b><div class="pg"><i>سلع جاهزة</i><div class="pr">الألبان ولحوم الضأن المبردة</div></div><div class="pg"><i>مواد أولية</i><div class="pr pr2">البذور الزيتية (الكانولا)</div></div><div class="pg"><i>أعلاف</i><div class="pr pr3">الشعير والبرسيم</div></div><div class="c">نيوزيلندا<br>أستراليا</div></div>
+    <div class="card rc f" data-s="5" style="border-top-color:var(--g1)"><b>أفريقيا</b><div class="pg"><i>سلع جاهزة</i><div class="pr">لحوم الضأن والفواكه</div></div><div class="pg"><i>مواد أولية</i><div class="pr pr2">المواشي الحية والسمسم</div></div><div class="pg"><i>أعلاف</i><div class="pr pr3">البرسيم</div></div><div class="c">السودان<br>الصومال<br>كينيا<br>إثيوبيا<br>جنوب أفريقيا</div></div>
   </div>
 </section>
 
