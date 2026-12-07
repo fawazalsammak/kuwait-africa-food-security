@@ -67,7 +67,7 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 @keyframes rl{from{background-position:0% 0}to{background-position:100% 0}}
 @keyframes lr{from{background-position:100% 0}to{background-position:0% 0}}
 .tag{display:flex;justify-content:center;align-items:center;gap:18px;font-size:28px;color:#C9D4E1;margin-top:10px;font-family:Georgia,"Times New Roman",serif}.tag i{display:inline-block;width:2px;height:30px;background:#C9D4E1}.tag .ar{font-family:Almarai,Tahoma,sans-serif;font-size:27px}
-#emb.small{width:250px;left:290px;top:450px;transform:translate(-50%,-50%)}
+#emb.small{display:none}
 @keyframes up{from{transform:translate(-50%,calc(-50% + 560px));opacity:0}40%{opacity:1}to{transform:translate(-50%,-50%);opacity:1}}
 #hdr{position:absolute;top:16px;right:40px;left:40px;height:70px;background:none;border:none;box-shadow:none;display:flex;align-items:center;gap:14px;padding:0 22px;direction:rtl;z-index:3;transition:opacity .9s}
 #hdr img{height:56px;filter:drop-shadow(0 0 8px #E8C46A44)}
@@ -430,7 +430,7 @@ function count(el){if(el._done)return;el._done=1;const t=+el.dataset.c,d=+(el.da
  (function tick(n){const p=Math.min(1,(n-t0)/1300),e=1-Math.pow(1-p,3);el.textContent=pre+fmt(t*e,d,el.dataset.sep)+suf;if(p<1)requestAnimationFrame(tick)})(t0)}
 function render(){S.forEach((s,i)=>s.classList.toggle('on',i===cur));[...nav.children].forEach((n,i)=>n.classList.toggle('on',i===cur));
  const s=S[cur];s.querySelectorAll('[data-s]').forEach(e=>{const on=+e.dataset.s<=step;e.classList.toggle('in',on);if(on)e.querySelectorAll('[data-c]').forEach(count);if(on&&e.dataset.c)count(e);if(!on){e.querySelectorAll('[data-c]').forEach(c=>{c._done=0;c.textContent='0'})}});
- document.getElementById('hdr').classList.toggle('off',cur===0||cur===S.length-1);
+ document.getElementById('hdr').classList.toggle('off',(cur===0&&step<1)||cur===S.length-1);
  if(cur===0){document.getElementById('emb').classList.toggle('small',step>=1);document.getElementById('mname').style.opacity=step>=1?0:1}
  s.querySelectorAll('.in .p4,.in .hzn').forEach(h=>{if(!h._f){h._f=1;h.classList.add('flash')}});
  if(step===0)s.querySelectorAll('.p4,.hzn').forEach(h=>{h._f=0;h.classList.remove('flash')})}
