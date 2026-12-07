@@ -231,6 +231,8 @@ p{margin:0}
 .rob{font-size:22px;line-height:1.5;color:var(--ink);padding:14px 22px;border:1px dashed var(--line)}
 .rob b{color:var(--gold)}
 
+.lgh{display:grid;grid-template-columns:64px 1fr 90px;gap:22px;padding:0 24px;margin-bottom:-4px}.lgh span:last-child{font:700 19px var(--body);color:var(--mute);text-align:center;white-space:nowrap}
+
 </style>
 <body>
 <div id="stage"><div id="world">
@@ -273,6 +275,7 @@ p{margin:0}
 <div class="eb" data-k="l0">منطق الترتيب</div>
 <h2 data-k="l0">ترتيب المحاور</h2>
 <div class="ladder">
+ <div class="lgh" data-k="l1"><span></span><span></span><span>عدد المشاريع</span></div>
  <div class="lg s" data-k="l1"><span class="ln num">1</span><div><b>أمن الإمداد</b><p>المخزون والمسارات البديلة والإنذار المبكر.</p></div><span class="lc num">8</span></div>
  <div class="lg n" data-k="l2"><span class="ln num">2</span><div><b>ممكّنات الإنتاج</b><p>المياه والأرض والحيازات، وهي شرط للتوسع الزراعي.</p></div><span class="lc num">3</span></div>
  <div class="lg p" data-k="l3"><span class="ln num">3</span><div><b>الإنتاج المحلي</b><p>يبدأ بالمشاريع القريبة من الإنجاز.</p></div><span class="lc num">2</span></div>
