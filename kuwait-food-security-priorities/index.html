@@ -181,7 +181,7 @@ p{margin:0}
 
 .leg .ltr{margin:0 4px}
 .kpi .c .ltr{margin:0 4px}
-.sumnote{font-size:25px;line-height:1.6;color:var(--mute);margin-top:6px}
+.sumnote-old{font-size:25px;line-height:1.6;color:var(--mute);margin-top:6px}
 .sumnote b{color:var(--gold2)}
 
 .pill.unl{color:var(--red);border-style:dashed;border-color:rgba(224,122,107,.5);font-size:16px}
@@ -241,6 +241,17 @@ p{margin:0}
 .wdiv .wn{font:800 40px var(--body);color:var(--gold)}.wdiv .wn .num{font-size:120px;margin-inline-end:16px}
 .wdiv p{font-size:30px;color:var(--mute)}
 
+.phs{display:flex;gap:20px;margin-top:18px}
+.ph{flex:1;background:var(--navy2);border-right:6px solid var(--gold);padding:18px 26px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:22px;align-items:center}
+.ph b{grid-column:2;font-size:26px;color:var(--gold2)}
+.ph .n{grid-row:1/3;grid-column:1;font:800 66px var(--body);color:var(--ink)}
+.ph span:last-child{grid-column:2;font-size:20px;color:var(--mute)}
+.card p b{color:var(--ink)}
+.chs{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:8px}
+.ch{font-size:16px;color:var(--ink);background:rgba(255,255,255,.07);padding:3px 10px;border-radius:4px;white-space:nowrap}
+.ch .num{color:currentColor;font-weight:700;margin-inline-end:4px}
+.lg{padding-block:12px}.lg p{font-size:18px}
+
 </style>
 <body>
 <div id="stage"><div id="world">
@@ -263,12 +274,16 @@ p{margin:0}
   <div class="kpi t"><span class="l">مقترحة (الركائز 2 إلى 8)</span><span class="n num">19</span><span class="c">تحتاج اعتماد اللجنة</span></div>
   <div class="kpi r"><span class="l">طلبات إلغاء</span><span class="n num">3</span><span class="c">تُعرض لقرار اللجنة</span></div>
 </div>
-<p class="sumnote" data-k="a2">رُتّبت المشاريع في ثلاث مراحل: الأولى <b>13</b> مشروعًا، والثانية <b>14</b>، والثالثة <b>11</b>.</p></section>
+<div class="phs" data-k="a2">
+  <div class="ph"><b>المرحلة الأولى</b><span class="n num">13</span><span>مشروعًا · تبدأ فور الاعتماد</span></div>
+  <div class="ph"><b>المرحلة الثانية</b><span class="n num">14</span><span>مشروعًا · تبدأ بعد حسم الإسناد</span></div>
+  <div class="ph"><b>المرحلة الثالثة</b><span class="n num">11</span><span>مشروعًا · تبدأ بعد تحديد خط الأساس</span></div>
+</div></section>
 <section class="sc " id="METH" style="left:3800px;top:0px;transform:rotate(0deg)">
 <div class="eb" data-k="m0">المنهجية</div>
 <h2 data-k="m0">معايير الترتيب</h2>
 <div class="row grow">
-  <div class="card" data-k="m1"><div class="cn num">1</div><h3>تحديد المشاريع</h3><p>الركيزة الأولى: صنّفتها الوزارة. الركائز <span class="num">2</span> إلى <span class="num">8</span>: مقترحة بالمعايير نفسها.</p></div>
+  <div class="card" data-k="m1"><div class="cn num">1</div><h3>تحديد المشاريع</h3><p><b>الركيزة الأولى:</b> صنّفت الوزارة مشاريعها إلى عالي الأهمية، أو لاحق، أو طلب إلغاء. والنتيجة <span class="num">19</span> مشروعًا عالي الأهمية.</p><p><b>الركائز <span class="num">2</span> إلى <span class="num">8</span>:</b> اختارت الوزارة <span class="num">19</span> مشروعًا بالمعايير الخمسة، وتُعرض مقترحةً لاعتماد اللجنة.</p><p>المجموع <span class="num">38</span> مشروعًا، رُتّبت بالدرجة الموضحة.</p></div>
   <div class="card t" data-k="m2"><div class="cn num">2</div><h3>التقييم</h3><p>درجة من <span class="num">1</span> إلى <span class="num">5</span> لكل معيار، والمجموع من <span class="num">100</span>.</p>
     <div class="wts">
       <div><span>الأهمية والمنفعة للدولة</span><i style="--w:30"></i><b class="num">30%</b></div>
@@ -277,17 +292,16 @@ p{margin:0}
       <div><span>الارتباط برؤية الكويت</span><i style="--w:15"></i><b class="num">15%</b></div>
       <div><span>الجهد والجاهزية للتنفيذ</span><i style="--w:15"></i><b class="num">15%</b></div>
     </div></div>
-  <div class="card g" data-k="m3"><div class="cn num">3</div><h3>المصطلحات</h3><ul><li>المبادرة العامة (<span class="ltr num">1.2</span>) تضم مشاريع (<span class="ltr num">1.2.1</span>).</li><li>الترتيب على مستوى المشروع.</li><li>لكل مشروع جهة مسؤولة.</li><li>تُؤجَّل بقية المشاريع.</li></ul></div>
 </div></section>
 <section class="sc " id="LOGIC" style="left:5700px;top:80px;transform:rotate(0deg)">
 <div class="eb" data-k="l0">منطق الترتيب</div>
 <h2 data-k="l0">ترتيب المحاور</h2>
 <div class="ladder">
  <div class="lgh" data-k="l1"><span></span><span></span><span>عدد المشاريع</span></div>
- <div class="lg s" data-k="l1"><span class="ln num">1</span><div><b>أمن الإمداد</b><p>المخزون والمسارات البديلة والإنذار المبكر.</p></div><span class="lc num">8</span></div>
- <div class="lg n" data-k="l2"><span class="ln num">2</span><div><b>ممكّنات الإنتاج</b><p>المياه والأرض والحيازات، وهي شرط للتوسع الزراعي.</p></div><span class="lc num">3</span></div>
- <div class="lg p" data-k="l3"><span class="ln num">3</span><div><b>الإنتاج المحلي</b><p>يبدأ بالمشاريع القريبة من الإنجاز.</p></div><span class="lc num">2</span></div>
- <div class="lg f" data-k="l4"><span class="ln num">4</span><div><b>الكفاءة والهدر</b><p>مراجعة الدعم وخفض الهدر.</p></div><span class="lc num">0</span></div>
+ <div class="lg s" data-k="l1"><span class="ln num">1</span><div><b>أمن الإمداد</b><p>المخزون والمسارات البديلة والإنذار المبكر.</p><div class="chs"><span class="ch"><span class="ltr num">2.1.4</span> الشركة الكويتية للتخزين</span><span class="ch"><span class="ltr num">2.1.5</span> التجارة</span><span class="ch"><span class="ltr num">7.4.2</span> التجارة</span><span class="ch"><span class="ltr num">2.1.1</span> التموين</span><span class="ch"><span class="ltr num">7.4.3</span> لجنة الأمن الغذائي</span><span class="ch"><span class="ltr num">2.3.3</span> مطاحن الدقيق</span><span class="ch"><span class="ltr num">7.5.2</span> الداخلية / الدفاع المدني</span><span class="ch"><span class="ltr num">2.1.7</span> الشركة الكويتية للتخزين</span></div></div><span class="lc num">8</span></div>
+ <div class="lg n" data-k="l2"><span class="ln num">2</span><div><b>ممكّنات الإنتاج</b><p>المياه والأرض والحيازات، وهي شرط للتوسع الزراعي.</p><div class="chs"><span class="ch"><span class="ltr num">1.2.1</span> الأشغال</span><span class="ch"><span class="ltr num">1.2.9</span> الزراعة</span><span class="ch"><span class="ltr num">1.7.1</span> الزراعة</span></div></div><span class="lc num">3</span></div>
+ <div class="lg p" data-k="l3"><span class="ln num">3</span><div><b>الإنتاج المحلي</b><p>يبدأ بالمشاريع القريبة من الإنجاز.</p><div class="chs"><span class="ch"><span class="ltr num">1.6.7</span> التجارة</span><span class="ch"><span class="ltr num">3.1.6</span> الصناعة</span></div></div><span class="lc num">2</span></div>
+ <div class="lg f" data-k="l4"><span class="ln num">4</span><div><b>الكفاءة والهدر</b><p>مراجعة الدعم وخفض الهدر.</p><div class="chs"></div></div><span class="lc num">0</span></div>
 </div>
 <div class="rob" data-k="l5"><b>اختبار الثبات:</b> مع <span class="num">4</span> صيغ بديلة للأوزان، بقي <span class="num">12</span> من <span class="num">13</span> مشروعًا على الأقل في المرحلة الأولى.</div>
 <div class="src">الرقم: عدد مشاريع المحور في المرحلة الأولى.</div></section>
@@ -392,7 +406,7 @@ p{margin:0}
 <div id="hud"><button id="bNext" aria-label="التالي">التالي</button><button id="bPrev" aria-label="السابق">السابق</button><div id="prog"><i></i></div><span id="cnt">1 / 1</span><button id="bOver">نظرة شاملة</button><button id="bFs">ملء الشاشة</button></div>
 <script>
 (function(){
-const STEPS=[["START", ["s0"], "البداية"], ["SUM", ["a0"], "الخلاصة"], ["SUM", ["a0", "a1"], "الخلاصة"], ["SUM", ["a0", "a1", "a2"], "الخلاصة"], ["METH", ["m0"], "المنهجية"], ["METH", ["m0", "m1"], "المنهجية"], ["METH", ["m0", "m1", "m2"], "المنهجية"], ["METH", ["m0", "m1", "m2", "m3"], "المنهجية"], ["LOGIC", ["l0"], "منطق الترتيب"], ["LOGIC", ["l0", "l1"], "منطق الترتيب"], ["LOGIC", ["l0", "l1", "l2"], "منطق الترتيب"], ["LOGIC", ["l0", "l1", "l2", "l3"], "منطق الترتيب"], ["LOGIC", ["l0", "l1", "l2", "l3", "l4"], "منطق الترتيب"], ["LOGIC", ["l0", "l1", "l2", "l3", "l4", "l5"], "منطق الترتيب"], ["WD1", ["wd0"], "المرحلة الأولى"], ["W11", ["w000"], "المرحلة الأولى"], ["W11", ["w000", "w001"], "المرحلة الأولى"], ["W12", ["w010"], "المرحلة الأولى"], ["W12", ["w010", "w011"], "المرحلة الأولى"], ["WD2", ["wd1"], "المرحلة الثانية"], ["W21", ["w100"], "المرحلة الثانية"], ["W21", ["w100", "w101"], "المرحلة الثانية"], ["W22", ["w110"], "المرحلة الثانية"], ["W22", ["w110", "w111"], "المرحلة الثانية"], ["WD3", ["wd2"], "المرحلة الثالثة"], ["W31", ["w200"], "المرحلة الثالثة"], ["W31", ["w200", "w201"], "المرحلة الثالثة"], ["W32", ["w210"], "المرحلة الثالثة"], ["W32", ["w210", "w211"], "المرحلة الثالثة"], ["PIL", ["p0"], "التوزيع"], ["PIL", ["p0", "p1"], "التوزيع"], ["RE", ["e0"], "تعديل الإسناد"], ["RE", ["e0", "e1"], "تعديل الإسناد"], ["ENT", ["n0"], "الجهات"], ["ENT", ["n0", "n1"], "الجهات"], ["ACH", ["h0"], "الإفادات"], ["ACH", ["h0", "h1"], "الإفادات"], ["ACH", ["h0", "h1", "h2"], "الإفادات"], ["CAN", ["c0"], "طلبات الإلغاء"], ["CAN", ["c0", "c1"], "طلبات الإلغاء"], ["ISS", ["i0"], "قضايا للقرار"], ["ISS", ["i0", "i1"], "قضايا للقرار"], ["DEC", ["d0"], "القرار المطلوب"], ["DEC", ["d0", "d1"], "القرار المطلوب"], ["DEC", ["d0", "d1", "d2"], "القرار المطلوب"], ["DEC", ["d0", "d1", "d2", "d3"], "القرار المطلوب"], ["DEC", ["d0", "d1", "d2", "d3", "d4"], "القرار المطلوب"], ["DEC", ["d0", "d1", "d2", "d3", "d4", "d5"], "القرار المطلوب"], ["END", ["z0"], "الختام"]];
+const STEPS=[["START", ["s0"], "البداية"], ["SUM", ["a0"], "الخلاصة"], ["SUM", ["a0", "a1"], "الخلاصة"], ["SUM", ["a0", "a1", "a2"], "الخلاصة"], ["METH", ["m0"], "المنهجية"], ["METH", ["m0", "m1"], "المنهجية"], ["METH", ["m0", "m1", "m2"], "المنهجية"], ["LOGIC", ["l0"], "منطق الترتيب"], ["LOGIC", ["l0", "l1"], "منطق الترتيب"], ["LOGIC", ["l0", "l1", "l2"], "منطق الترتيب"], ["LOGIC", ["l0", "l1", "l2", "l3"], "منطق الترتيب"], ["LOGIC", ["l0", "l1", "l2", "l3", "l4"], "منطق الترتيب"], ["LOGIC", ["l0", "l1", "l2", "l3", "l4", "l5"], "منطق الترتيب"], ["WD1", ["wd0"], "المرحلة الأولى"], ["W11", ["w000"], "المرحلة الأولى"], ["W11", ["w000", "w001"], "المرحلة الأولى"], ["W12", ["w010"], "المرحلة الأولى"], ["W12", ["w010", "w011"], "المرحلة الأولى"], ["WD2", ["wd1"], "المرحلة الثانية"], ["W21", ["w100"], "المرحلة الثانية"], ["W21", ["w100", "w101"], "المرحلة الثانية"], ["W22", ["w110"], "المرحلة الثانية"], ["W22", ["w110", "w111"], "المرحلة الثانية"], ["WD3", ["wd2"], "المرحلة الثالثة"], ["W31", ["w200"], "المرحلة الثالثة"], ["W31", ["w200", "w201"], "المرحلة الثالثة"], ["W32", ["w210"], "المرحلة الثالثة"], ["W32", ["w210", "w211"], "المرحلة الثالثة"], ["PIL", ["p0"], "التوزيع"], ["PIL", ["p0", "p1"], "التوزيع"], ["RE", ["e0"], "تعديل الإسناد"], ["RE", ["e0", "e1"], "تعديل الإسناد"], ["ENT", ["n0"], "الجهات"], ["ENT", ["n0", "n1"], "الجهات"], ["ACH", ["h0"], "الإفادات"], ["ACH", ["h0", "h1"], "الإفادات"], ["ACH", ["h0", "h1", "h2"], "الإفادات"], ["CAN", ["c0"], "طلبات الإلغاء"], ["CAN", ["c0", "c1"], "طلبات الإلغاء"], ["ISS", ["i0"], "قضايا للقرار"], ["ISS", ["i0", "i1"], "قضايا للقرار"], ["DEC", ["d0"], "القرار المطلوب"], ["DEC", ["d0", "d1"], "القرار المطلوب"], ["DEC", ["d0", "d1", "d2"], "القرار المطلوب"], ["DEC", ["d0", "d1", "d2", "d3"], "القرار المطلوب"], ["DEC", ["d0", "d1", "d2", "d3", "d4"], "القرار المطلوب"], ["DEC", ["d0", "d1", "d2", "d3", "d4", "d5"], "القرار المطلوب"], ["END", ["z0"], "الختام"]];
 const world=document.getElementById('world');
 let cur=0,ov=false;
 const chaps=[];STEPS.forEach(s=>{if(!chaps.includes(s[2]))chaps.push(s[2])});
