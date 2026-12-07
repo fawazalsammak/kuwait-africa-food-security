@@ -60,14 +60,14 @@ td{padding:9px 12px;border-bottom:1px solid #ffffff14}
 td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 .pill{display:inline-block;padding:5px 16px;border-radius:30px;font-size:18px;font-weight:700;white-space:nowrap}
 .p4{background:#e0605a;color:#fff}.p3{background:var(--teal);color:#fff}.p2{background:#E8C46A44;color:var(--mint)}
-#emb{position:absolute;left:50%;top:290px;width:250px;transform:translate(-50%,-50%);transition:all 1.2s cubic-bezier(.6,0,.2,1);filter:drop-shadow(0 0 30px #E8C46A55);z-index:2}
+#emb{position:absolute;left:50%;top:290px;width:250px;transform:translate(-50%,-50%);transition:none;filter:drop-shadow(0 0 30px #E8C46A55);z-index:2}
 .wm,.wme{background:linear-gradient(90deg,#93A3B6 0%,#93A3B6 42%,#ffffff 50%,#93A3B6 58%,#93A3B6 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #E8C46A40)}
 .wm{font-size:60px;font-weight:800;animation:rl 3.6s linear infinite}
 .wme{font-size:44px;font-weight:700;margin-top:6px;font-family:Georgia,"Times New Roman",serif;direction:ltr;animation:lr 3.6s linear infinite}
 @keyframes rl{from{background-position:0% 0}to{background-position:100% 0}}
 @keyframes lr{from{background-position:100% 0}to{background-position:0% 0}}
 .tag{display:flex;justify-content:center;align-items:center;gap:18px;font-size:28px;color:#C9D4E1;margin-top:10px;font-family:Georgia,"Times New Roman",serif}.tag i{display:inline-block;width:2px;height:30px;background:#C9D4E1}.tag .ar{font-family:Almarai,Tahoma,sans-serif;font-size:27px}
-#emb.small{width:250px;left:290px;top:450px;transform:translate(-50%,-50%);transition:none;animation:up 2.4s cubic-bezier(.25,.1,.25,1) both}
+#emb.small{width:250px;left:290px;top:450px;transform:translate(-50%,-50%)}
 @keyframes up{from{transform:translate(-50%,calc(-50% + 560px));opacity:0}40%{opacity:1}to{transform:translate(-50%,-50%);opacity:1}}
 #hdr{position:absolute;top:16px;right:40px;left:40px;height:70px;background:none;border:none;box-shadow:none;display:flex;align-items:center;gap:14px;padding:0 22px;direction:rtl;z-index:3;transition:opacity .9s}
 #hdr img{height:56px;filter:drop-shadow(0 0 8px #E8C46A44)}
@@ -80,9 +80,7 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 section.slide:not(:first-of-type):not(:last-of-type){padding-top:112px}
 .slide{z-index:1}
 #mname{position:absolute;left:0;right:0;top:470px;text-align:center;transition:opacity .8s}
-#emb.intro{animation:drop 4s cubic-bezier(.25,.1,.25,1) both;transition:none}
-.slide.on #mname{animation:rise 1.2s ease 3.6s backwards}.slide.on .cl{animation:rise 1.2s ease 1.1s backwards}
-.slide.on .drop{animation:drop2 1.7s cubic-bezier(.22,.9,.28,1.12) backwards}
+
 @keyframes drop{from{transform:translate(-50%,calc(-50% + 700px));opacity:0}35%{opacity:1}to{transform:translate(-50%,-50%);opacity:1}}
 @keyframes drop2{from{transform:translate(-50%,-420px);opacity:0}60%{opacity:1}to{transform:translateX(-50%)}}
 @keyframes rise{from{opacity:0;transform:translateY(30px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
@@ -500,6 +498,5 @@ function txt(p,x,y,s,a){const e=el('text',Object.assign({x,y,fill:'#E2E8F0','fon
 })();
 render();
 </script>
-<script>(function(){var e=document.getElementById('emb');e.classList.add('intro');e.addEventListener('animationend',function(){e.classList.remove('intro')},{once:true})})()</script>
 </body>
 </html>
